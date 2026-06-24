@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🕊️ 小海鸥的HCIP治愈乐园 - 暖暖的学习时光</title>
+<style>
+:root {
+  --pink: #FFD4E3;
+  --peach: #FFE4D0;
+  --mint: #D4F0E8;
+  --sky: #D0E8F5;
+  --lavender: #E8DFF5;
+  --butter: #FFF5D0;
+  --coral: #FFB8B0;
+  --text: #5D4E5F;
+  --text-light: #8B7D8E;
+  --white: #FFFBFE;
+  --shadow: 0 4px 20px rgba(180,160,170,0.2);
+  --shadow-lg: 0 8px 40px rgba(180,160,170,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, #FFF5F7 0%, #F5EEFF 25%, #EEF5FF 50%, #F0FFF5 75%, #FFF8F0 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Floating decorations */
+.bg-decorations {
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events: none; z-index:0;
+}
+.decor {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.35;
+  animation: floatAround 20s ease-in-out infinite;
+}
+.decor:nth-child(1) { top:5%; left:5%; animation-delay:0s; font-size:2.5rem; }
+.decor:nth-child(2) { top:15%; right:8%; animation-delay:3s; font-size:3rem; }
+.decor:nth-child(3) { top:60%; left:3%; animation-delay:6s; font-size:2rem; }
+.decor:nth-child(4) { top:75%; right:5%; animation-delay:9s; font-size:2.8rem; }
+.decor:nth-child(5) { top:30%; left:90%; animation-delay:12s; font-size:2.2rem; }
+.decor:nth-child(6) { bottom:10%; left:50%; animation-delay:15s; font-size:2.6rem; }
+.decor:nth-child(7) { top:8%; left:45%; animation-delay:18s; font-size:1.8rem; }
+.decor:nth-child(8) { top:50%; right:12%; animation-delay:7s; font-size:3.2rem; }
+
+@keyframes floatAround {
+  0%,100% { transform: translateY(0) translateX(0) rotate(0deg); }
+  25% { transform: translateY(-30px) translateX(20px) rotate(5deg); }
+  50% { transform: translateY(-15px) translateX(-15px) rotate(-5deg); }
+  75% { transform: translateY(-35px) translateX(10px) rotate(3deg); }
+}
+
+/* Sparkle effect */
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 1.5rem;
+  animation: sparkleUp 1s ease-out forwards;
+}
+@keyframes sparkleUp {
+  0% { opacity:1; transform: translateY(0) scale(1); }
+  100% { opacity:0; transform: translateY(-80px) scale(0.3); }
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 40px 20px 30px;
+  margin-bottom: 30px;
+}
+.header .mascot {
+  font-size: 5rem;
+  animation: bounce 2s ease-in-out infinite;
+  display: inline-block;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  30% { transform: translateY(-25px); }
+  50% { transform: translateY(0); }
+  70% { transform: translateY(-12px); }
+}
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #E895B0, #B895C8, #95A8D8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 15px 0 8px;
+  letter-spacing: 2px;
+}
+.header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  letter-spacing: 1px;
+}
+
+/* Progress bar */
+.progress-wrap {
+  background: var(--white);
+  border-radius: 30px;
+  padding: 18px 28px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.progress-wrap .star-icon { font-size: 2rem; animation: bounce 2.5s ease-in-out infinite; }
+.progress-info { flex:1; }
+.progress-info .label { font-size: 0.85rem; color: var(--text-light); margin-bottom: 6px; }
+.progress-bar-bg {
+  height: 14px;
+  background: #F0E8F2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FFB8C8, #D4B8E8, #B8C8F0);
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.progress-num {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #C895B0;
+  min-width: 60px;
+  text-align: center;
+}
+
+/* Screen transitions */
+.screen { display:none; }
+.screen.active { display:block; animation: fadeSlideIn 0.5s ease; }
+@keyframes fadeSlideIn {
+  from { opacity:0; transform: translateY(20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* Topic cards grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+.topic-card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 28px 22px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: var(--shadow);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid transparent;
+}
+.topic-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+.topic-card:active { transform: scale(0.96); }
+.topic-card .card-emoji {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 12px;
+  transition: transform 0.3s;
+}
+.topic-card:hover .card-emoji { transform: scale(1.15) rotate(-10deg); }
+.topic-card .card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.topic-card .card-desc {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+.topic-card .card-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: linear-gradient(135deg, #FFD4E3, #FFE4D0);
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #C88090;
+}
+
+/* Card color variants */
+.topic-card:nth-child(1) { border-color: #FFD4E3; }
+.topic-card:nth-child(1):hover { background: #FFF5F8; }
+.topic-card:nth-child(2) { border-color: #D4F0E8; }
+.topic-card:nth-child(2):hover { background: #F5FFFB; }
+.topic-card:nth-child(3) { border-color: #E8DFF5; }
+.topic-card:nth-child(3):hover { background: #F8F5FF; }
+.topic-card:nth-child(4) { border-color: #D0E8F5; }
+.topic-card:nth-child(4):hover { background: #F5FAFF; }
+.topic-card:nth-child(5) { border-color: #FFE4D0; }
+.topic-card:nth-child(5):hover { background: #FFF9F5; }
+.topic-card:nth-child(6) { border-color: #FFF5D0; }
+.topic-card:nth-child(6):hover { background: #FFFDF5; }
+.topic-card:nth-child(7) { border-color: #FFD4E3; }
+.topic-card:nth-child(7):hover { background: #FFF5F8; }
+.topic-card:nth-child(8) { border-color: #D4F0E8; }
+.topic-card:nth-child(8):hover { background: #F5FFFB; }
+.topic-card:nth-child(9) { border-color: #E8DFF5; }
+.topic-card:nth-child(9):hover { background: #F8F5FF; }
+
+/* Quiz area */
+.quiz-card {
+  background: var(--white);
+  border-radius: 28px;
+  padding: 35px 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.quiz-topic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #FFD4E3, #FFE4D0);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.quiz-counter {
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+.quiz-question {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 28px;
+  line-height: 1.8;
+  color: var(--text);
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #FFF8FA, #F8F5FF);
+  border-radius: 18px;
+  border-left: 4px solid #FFD4E3;
+}
+.quiz-question .q-type-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.q-type-single { background: #FFE4D0; color: #C88060; }
+.q-type-multi { background: #D4F0E8; color: #60A080; }
+.q-type-tf { background: #E8DFF5; color: #8060A0; }
+
+/* Option styles */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.option {
+  padding: 16px 22px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 2.5px solid #F0E8F2;
+  background: #FFFBFE;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1rem;
+  position: relative;
+}
+.option:hover {
+  border-color: #D4B8E8;
+  background: #FDF8FF;
+  transform: translateX(4px);
+}
+.option.selected {
+  border-color: #B895C8;
+  background: #F5EEFF;
+}
+.option.correct {
+  border-color: #80D4A0 !important;
+  background: #E8F8EE !important;
+  animation: correctPulse 0.6s ease;
+}
+.option.wrong {
+  border-color: #F0A0A8 !important;
+  background: #FFF0F2 !important;
+  animation: shake 0.5s ease;
+}
+.option.disabled { pointer-events: none; opacity: 0.7; }
+.option .option-letter {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: #F5F0F8;
+  color: #8B7D8E;
+  flex-shrink: 0;
+}
+.option.selected .option-letter { background: #D4B8E8; color: #fff; }
+.option.correct .option-letter { background: #80D4A0; color: #fff; }
+.option.wrong .option-letter { background: #F0A0A8; color: #fff; }
+.option .option-check {
+  margin-left: auto;
+  font-size: 1.5rem;
+  display: none;
+}
+.option.correct .option-check { display: block; }
+.option.wrong .option-wrong-icon { display: block; margin-left: auto; font-size: 1.5rem; }
+
+@keyframes correctPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-5px); }
+}
+
+/* Action buttons */
+.btn-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s;
+  letter-spacing: 1px;
+  font-family: inherit;
+}
+.btn:active { transform: scale(0.95); }
+.btn-primary {
+  background: linear-gradient(135deg, #FFB8C8, #D4B8E8);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(200,140,180,0.35);
+}
+.btn-primary:hover { box-shadow: 0 6px 24px rgba(200,140,180,0.5); transform: translateY(-2px); }
+.btn-secondary {
+  background: #F5F0F8;
+  color: var(--text);
+}
+.btn-secondary:hover { background: #EDE4F2; }
+.btn-back {
+  background: var(--white);
+  color: var(--text-light);
+  border: 2px solid #F0E8F2;
+}
+.btn-back:hover { border-color: #D4B8E8; }
+
+/* Feedback card */
+.feedback-card {
+  background: linear-gradient(135deg, #FFF8FA, #F8F5FF);
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-top: 20px;
+  text-align: center;
+  display: none;
+  box-shadow: var(--shadow);
+}
+.feedback-card.show { display: block; animation: fadeSlideIn 0.4s ease; }
+.feedback-emoji { font-size: 3.5rem; margin-bottom: 10px; animation: bounce 0.8s ease; }
+.feedback-text { font-size: 1.05rem; line-height: 1.8; color: var(--text); }
+.feedback-text strong { color: #C88090; }
+
+/* Final score screen */
+.score-screen {
+  text-align: center;
+  padding: 30px 20px;
+}
+.score-circle {
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFF8FA, #F5EEFF);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  border: 5px solid #FFD4E3;
+  box-shadow: 0 0 40px rgba(255,180,200,0.3);
+}
+.score-number {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #E895B0, #B895C8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.score-label { font-size: 0.85rem; color: var(--text-light); }
+.encourage-text {
+  font-size: 1.2rem;
+  line-height: 2;
+  color: var(--text);
+  margin: 20px 0;
+}
+.encourage-text .big-emoji { font-size: 4rem; display: block; margin-bottom: 12px; }
+
+/* Review list */
+.review-list {
+  text-align: left;
+  margin-top: 24px;
+}
+.review-item {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 10px rgba(180,160,170,0.1);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.review-item .ri-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+/* Mode selector chips */
+.mode-chips {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.mode-chip {
+  padding: 10px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 2.5px solid #F0E8F2;
+  background: var(--white);
+  transition: all 0.3s;
+}
+.mode-chip:hover { border-color: #D4B8E8; }
+.mode-chip.active {
+  background: linear-gradient(135deg, #FFB8C8, #D4B8E8);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(200,140,180,0.3);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  padding: 14px 28px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  z-index: 10000;
+  font-weight: 600;
+  animation: toastIn 0.4s ease, toastOut 0.4s ease 2s forwards;
+  display: flex; align-items: center; gap: 10px;
+}
+@keyframes toastIn { from { opacity:0; transform:translateX(-50%) translateY(-30px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+@keyframes toastOut { from { opacity:1; } to { opacity:0; transform:translateX(-50%) translateY(-20px); } }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.6rem; }
+  .header .mascot { font-size: 3.5rem; }
+  .topic-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+  .topic-card { padding: 20px 14px; }
+  .topic-card .card-emoji { font-size: 2.5rem; }
+  .quiz-question { font-size: 1rem; padding: 16px; }
+  .btn { padding: 12px 22px; font-size: 0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating cute decorations -->
+<div class="bg-decorations">
+  <span class="decor">🌸</span><span class="decor">🫧</span><span class="decor">✨</span>
+  <span class="decor">🦭</span><span class="decor">💫</span><span class="decor">🌷</span>
+  <span class="decor">🐣</span><span class="decor">🍰</span>
+</div>
+
+<div class="container">
+
+  <!-- ========== HOME SCREEN ========== -->
+  <div class="screen active" id="screen-home">
+    <div class="header">
+      <span class="mascot">🕊️</span>
+      <h1>小海鸥的HCIP治愈乐园</h1>
+      <p class="subtitle">🌿 用温柔的方式，把网络知识变成甜甜的糖果吃掉吧～</p>
+    </div>
+
+    <div class="mode-chips">
+      <div class="mode-chip active" data-mode="all" onclick="selectMode('all', this)">🎪 全部混搭</div>
+      <div class="mode-chip" data-mode="single" onclick="selectMode('single', this)">🎯 专项突破</div>
+      <div class="mode-chip" data-mode="challenge" onclick="selectMode('challenge', this)">⚡ 限时挑战</div>
+    </div>
+
+    <div id="topic-selection" style="display:none;">
+      <p style="text-align:center; color:var(--text-light); margin-bottom:18px;">
+        🌟 选择一个你想探索的知识星球吧～
+      </p>
+      <div class="topic-grid" id="topic-grid"></div>
+    </div>
+
+    <div id="all-start-wrap" style="text-align:center; margin-top:20px;">
+      <button class="btn btn-primary" onclick="startAllMix()" style="font-size:1.1rem; padding:16px 48px;">
+        🎀 开始今天的治愈学习之旅
+      </button>
+      <p style="margin-top:12px; color:var(--text-light); font-size:0.85rem;">
+        涵盖 OSPF · BGP · ISIS · MPLS · VRRP · BFD · WLAN · 路由控制 · 交换技术
+      </p>
+    </div>
+
+    <!-- Stats mini cards -->
+    <div class="topic-grid" style="margin-top:30px;">
+      <div class="topic-card" style="cursor:default;" onclick="return false;">
+        <span class="card-emoji">📚</span>
+        <div class="card-title">9</div>
+        <div class="card-desc">知识星球</div>
+      </div>
+      <div class="topic-card" style="cursor:default;" onclick="return false;">
+        <span class="card-emoji">📝</span>
+        <div class="card-title">45+</div>
+        <div class="card-desc">精选小测验</div>
+      </div>
+      <div class="topic-card" style="cursor:default;" onclick="return false;">
+        <span class="card-emoji">💖</span>
+        <div class="card-title">∞</div>
+        <div class="card-desc">暖暖的鼓励</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== QUIZ SCREEN ========== -->
+  <div class="screen" id="screen-quiz">
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+      <button class="btn btn-back" onclick="goHome()">← 回到乐园</button>
+      <div style="flex:1;"></div>
+      <span style="font-size:1.5rem;" id="quiz-mascot">🕊️</span>
+    </div>
+
+    <div class="progress-wrap">
+      <span class="star-icon" id="progress-star">🌟</span>
+      <div class="progress-info">
+        <div class="label" id="progress-label">正在探索...</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="progress-num" id="progress-num">0/0</div>
+    </div>
+
+    <div class="quiz-card" id="quiz-card"></div>
+
+    <div class="feedback-card" id="feedback-card"></div>
+  </div>
+
+  <!-- ========== SCORE SCREEN ========== -->
+  <div class="screen" id="screen-score"></div>
+
+</div><!-- container -->
+
+<script>
+// ==================== QUIZ DATA ====================
+const QUIZ_DATA = {
+  "OSPF": { emoji: "🦉", desc: "聪明猫头鹰的链路状态世界", color: "#FFD4E3" },
+  "BGP": { emoji: "🦅", desc: "翱翔万里的边界网关信使", color: "#D4F0E8" },
+  "ISIS": { emoji: "🦋", desc: "运营商网络里的优雅蝴蝶", color: "#E8DFF5" },
+  "MPLS": { emoji: "🚂", desc: "标签小火车高速前行", color: "#D0E8F5" },
+  "VRRP": { emoji: "🛡️", desc: "网关守护神从不掉线", color: "#FFE4D0" },
+  "BFD": { emoji: "👀", desc: "千里眼哨兵快速察觉故障", color: "#FFF5D0" },
+  "WLAN": { emoji: "📡", desc: "无线魔法师的信号花园", color: "#FFD4E3" },
+  "路由控制": { emoji: "🎯", desc: "交通指挥官的流量艺术", color: "#D4F0E8" },
+  "交换技术": { emoji: "🐝", desc: "勤劳小蜜蜂的数据搬运", color: "#E8DFF5" }
+};
+
+const ALL_QUESTIONS = [
+  // ===== OSPF =====
+  {topic:"OSPF", type:"single", q:"OSPF 协议中，两台路由器要成为邻居，以下哪个参数必须一致？", opts:["Router ID", "Hello/Dead 间隔", "接口 IP 地址", "进程号"], ans:[1],
+   explain:"🦉 猫头鹰老师敲黑板：Hello 和 Dead 间隔必须一致才能建立邻居哦～就像两个人要成为好朋友，得用同样的节奏打招呼才行！" },
+  {topic:"OSPF", type:"single", q:"OSPF 中 LSA Type 3 由哪个设备生成？", opts:["DR", "BDR", "ABR", "ASBR"], ans:[2],
+   explain:"🌉 ABR（区域边界路由器）就像一个翻译官，把 Type 1/2 的 LSA 翻译成 Type 3，跨越区域传递路由信息！" },
+  {topic:"OSPF", type:"tf", q:"OSPF 的 Type 3 LSA 会产生环路吗？", ans:true,
+   explain:"⚠️ Type 3 LSA 在某些特殊拓扑下确实可能产生环路！所以聪明的网络工程师们会用一些技巧来避免～" },
+  {topic:"OSPF", type:"single", q:"OSPF 缺省的网络类型中，哪个会选举 DR/BDR？", opts:["P2P", "P2MP", "Broadcast", "NBMA"], ans:[2,3],
+   explain:"📢 Broadcast 和 NBMA 网络类型会选举 DR/BDR，就像班里选班长和副班长一样～而 P2P 和 P2MP 就省心了，不用选！" },
+  {topic:"OSPF", type:"multi", q:"以下哪些是 OSPF 的 LSA 类型？（多选）", opts:["Type 1 - Router LSA","Type 2 - Network LSA","Type 5 - AS-External LSA","Type 7 - NSSA LSA"], ans:[0,1,2,3],
+   explain:"🌈 全部都对！OSPF 的 LSA 家族很庞大，Type1~5、Type7 都是常见成员，各有各的职责～" },
+  {topic:"OSPF", type:"single", q:"OSPF 中特殊区域 Stub 会过滤哪种 LSA？", opts:["Type 1","Type 2","Type 4 和 Type 5","Type 3"], ans:[2],
+   explain:"🚫 Stub 区域就像一个安静的角落，不让外部的 Type 4/5 LSA 进来打扰，只靠一条默认路由通往外面的世界～" },
+
+  // ===== BGP =====
+  {topic:"BGP", type:"single", q:"BGP 使用什么协议端口号建立邻居？", opts:["TCP 179","UDP 179","TCP 520","UDP 520"], ans:[0],
+   explain:"🤝 BGP 用 TCP 179 端口建立连接，就像两个人先握手再聊天，确保每句话都能准确传达～" },
+  {topic:"BGP", type:"single", q:"BGP 选路原则中，首先比较的是哪个属性？", opts:["AS-Path 长度","Local-Preference","MED","Preferred-Value"], ans:[3],
+   explain:"👑 华为设备上，Preferred-Value（首选值）是 BGP 选路第一关！越大越优先，默认是 0～" },
+  {topic:"BGP", type:"single", q:"BGP 的 AS-Path 属性属于哪种类型？", opts:["公认必遵","公认自决","可选传递","可选非传递"], ans:[0],
+   explain:"⭐ AS-Path 是公认必遵属性，每个 BGP 更新都必须带上它，就像快递包裹上必须写寄件地址一样！" },
+  {topic:"BGP", type:"multi", q:"以下哪些是 BGP 的报文类型？（多选）", opts:["Open","Update","Keepalive","Notification"], ans:[0,1,2,3],
+   explain:"📬 BGP 四种报文全家福：Open(打招呼)、Update(传路由)、Keepalive(心跳包)、Notification(说拜拜)～" },
+  {topic:"BGP", type:"tf", q:"BGP 的 IBGP 邻居之间必须直连。", ans:false,
+   explain:"🚀 IBGP 邻居不需要直连！只要 IGP 路由可达，跨越多个路由器也能建立 IBGP 邻居关系～" },
+
+  // ===== ISIS =====
+  {topic:"ISIS", type:"single", q:"ISIS 协议中，Level-1 路由器负责哪个区域的路由？", opts:["骨干区域","本地区域","所有区域","外部路由"], ans:[1],
+   explain:"🏠 Level-1 路由器只关心自己区域的「家务事」，区域间的路由交给 Level-2 去操心～" },
+  {topic:"ISIS", type:"single", q:"ISIS 的 NET 地址中，至少需要几个字节？", opts:["4","6","8","10"], ans:[2],
+   explain:"📏 NET 地址最少 8 字节（3 字节区域 ID + 6 字节 System ID + 1 字节 SEL），少了可不完整哦～" },
+  {topic:"ISIS", type:"tf", q:"ISIS 协议基于 IP 协议运行。", ans:false,
+   explain:"🔧 ISIS 直接跑在数据链路层之上，不依赖 IP！这是它和 OSPF 的一个重要区别——ISIS 更「底层」一些～" },
+  {topic:"ISIS", type:"multi", q:"ISIS 路由器类型包括哪些？（多选）", opts:["Level-1","Level-2","Level-1-2","Level-3"], ans:[0,1,2],
+   explain:"🎭 ISIS 有三种角色：Level-1（区域内）、Level-2（骨干）、Level-1-2（双面人，两种都干），没有 Level-3 哦～" },
+
+  // ===== MPLS =====
+  {topic:"MPLS", type:"single", q:"MPLS 标签的长度是多少 bit？", opts:["16","20","24","32"], ans:[1],
+   explain:"🏷️ MPLS 标签正好 20 bit，夹在二层头和三层头之间，像一个迷你姓名牌贴在数据包上～" },
+  {topic:"MPLS", type:"single", q:"MPLS 中 LDP 协议的作用是什么？", opts:["路由计算","标签分发","故障检测","加密传输"], ans:[1],
+   explain:"📋 LDP（标签分发协议）就像一个贴标签的机器，给每条路由分配对应的标签，让数据坐上标签小火车～" },
+  {topic:"MPLS", type:"tf", q:"MPLS VPN 中，PE 和 CE 之间运行的是 MPLS。", ans:false,
+   explain:"🔗 PE-CE 之间通常运行普通 IP 路由协议（如 OSPF/BGP/静态），MPLS 只在 PE-P-PE 的运营商骨干网内运行！" },
+  {topic:"MPLS", type:"single", q:"MPLS VPN 中，RD（Route Distinguisher）的作用是？", opts:["区分不同VPN的相同路由","计算最优路径","加密VPN数据","加速转发"], ans:[0],
+   explain:"🔑 RD 就像给每个 VPN 客户的路由贴上不同颜色的标签，即使 IP 地址相同也不会搞混啦～" },
+
+  // ===== VRRP =====
+  {topic:"VRRP", type:"single", q:"VRRP 协议中，Master 路由器多久发送一次通告报文？", opts:["0.5秒","1秒","2秒","3秒"], ans:[1],
+   explain:"💓 默认每隔 1 秒，Master 就给 Backup 们发一次心跳包：「我还活着哟～」如果 Backup 连续 3 秒没收到，就准备接手！" },
+  {topic:"VRRP", type:"single", q:"VRRP 的虚拟 MAC 地址格式是？", opts:["00-00-5E-00-01-{VRID}","00-00-0C-07-AC-{VRID}","00-00-5E-00-02-{VRID}","00-00-0C-07-AB-{VRID}"], ans:[0],
+   explain:"🎭 VRRP 虚拟 MAC 是 00-00-5E-00-01-XX，其中 XX 就是 VRID。这样不管谁当 Master，虚拟 MAC 都不变～" },
+  {topic:"VRRP", type:"tf", q:"VRRP 的优先级范围是 0~255，255 表示设备拥有虚拟 IP 地址。", ans:true,
+   explain:"👑 优先级 255 是「IP 地址拥有者」的专属标记！如果路由器的接口 IP 和虚拟 IP 一模一样，它自动就是最高优先级～" },
+
+  // ===== BFD =====
+  {topic:"BFD", type:"single", q:"BFD 单跳检测使用哪个目的端口号？", opts:["3784","4784","5784","6784"], ans:[1],
+   explain:"🔍 BFD 单跳用 UDP 4784，多跳用 UDP 4784 或 3784～这个端口号就像 BFD 的专属门牌！" },
+  {topic:"BFD", type:"multi", q:"BFD 可以和以下哪些协议联动？（多选）", opts:["OSPF","BGP","VRRP","静态路由"], ans:[0,1,2,3],
+   explain:"🤝 BFD 是个超级好朋友，OSPF、BGP、VRRP、静态路由……统统可以和它联动！它负责快如闪电地检测故障，让协议们秒级收敛～" },
+  {topic:"BFD", type:"tf", q:"创建单跳 BFD 会话时，必须绑定对端 IP 地址和本端接口。", ans:true},
+  {topic:"BFD", type:"single", q:"BFD 会话建立使用几次握手机制？", opts:["两次","三次","四次","一次"], ans:[1],
+   explain:"🤝 BFD 用三次握手机制建立和拆除会话，确保两端都知道状态变化。就像说「你好→收到→好的我们开始吧」～" },
+
+  // ===== WLAN =====
+  {topic:"WLAN", type:"single", q:"WLAN 中，AP 和 AC 之间使用什么协议通信？", opts:["OSPF","CAPWAP","SNMP","HTTP"], ans:[1],
+   explain:"📡 CAPWAP 协议是 AP 和 AC 之间的秘密通道，AC 通过它来管理和配置所有的 AP～" },
+  {topic:"WLAN", type:"single", q:"802.11 标准中，2.4GHz 频段在中国有几个不重叠信道？", opts:["1个","3个","11个","13个"], ans:[1],
+   explain:"📶 2.4GHz 只有 3 个不重叠信道（1、6、11），所以隔壁 WiFi 太多时会互相干扰，就像好多人同时大声说话～" },
+  {topic:"WLAN", type:"tf", q:"WLAN 中 FIT AP 可以独立工作，不需要 AC 控制器。", ans:false},
+  {topic:"WLAN", type:"multi", q:"以下哪些是 WLAN 常用的认证方式？（多选）", opts:["Open System","WPA2-PSK","WPA3","Portal 认证"], ans:[0,1,2,3],
+   explain:"🔐 WiFi 认证方式从简单到复杂都有：开放式（不加密）、WPA2（家用常用）、WPA3（更安全）、Portal（商场那种弹网页）～" },
+
+  // ===== 路由控制 =====
+  {topic:"路由控制", type:"single", q:"华为路由器配置基本 ACL 时，数字编号范围是？", opts:["1000~1999","2000~2999","3000~3999","4000~4999"], ans:[1],
+   explain:"🔢 基本 ACL 编号 2000~2999，高级 ACL 是 3000~3999。记住「二基三高」这个小口诀吧～" },
+  {topic:"路由控制", type:"multi", q:"一个 Route-Policy 包含哪些组成部分？（多选）", opts:["if-match 子句","apply 子句","节点(node)","filter 过滤器"], ans:[0,1,2],
+   explain:"🎯 Route-Policy = 节点(node) × N，每个节点包含 if-match（匹配条件）和 apply（执行动作）。像交通警察：看到符合条件的人就放行/引导～" },
+  {topic:"路由控制", type:"single", q:"IP-Prefix（前缀列表）相比 ACL 做路由匹配，主要优势是？", opts:["更快","能同时匹配前缀和掩码长度","更简单","占用内存更少"], ans:[1],
+   explain:"🎯 IP-Prefix 的杀手锏就是能同时匹配 IP 前缀和掩码长度！ACL 做不到这么精确，所以路由过滤时 IP-Prefix 是首选～" },
+  {topic:"路由控制", type:"tf", q:"PBR（策略路由）的优先级高于传统路由表。", ans:true},
+  {topic:"路由控制", type:"single", q:"Filter-Policy 在 OSPF 中可以实现什么功能？", opts:["过滤 LSA","过滤路由加入路由表","过滤邻居建立","过滤 Hello 报文"], ans:[1],
+   explain:"🔍 Filter-Policy 在 OSPF 中过滤的是「路由加入路由表」，不是过滤 LSA 传递！LSA 照样传，但路由不加表～" },
+  {topic:"路由控制", type:"tf", q:"ACL 配置后不写 rule 规则时，默认匹配所有数据。", ans:false,
+   explain:"❌ 没写 rule 的 ACL 相当于空壳，不会匹配任何东西——不是「全放行」也不是「全拒绝」，就是啥也不干～" },
+
+  // ===== 交换技术 =====
+  {topic:"交换技术", type:"single", q:"交换机收到源 MAC 为黑洞 MAC 的报文时，会怎么处理？", opts:["正常转发","直接丢弃","泛洪","发送给 CPU"], ans:[1],
+   explain:"🕳️ 黑洞 MAC 顾名思义——掉进去就没了！交换机直接丢弃，不给任何回应，让恶意设备感受什么叫「黑洞」～" },
+  {topic:"交换技术", type:"single", q:"VLAN 聚合（Super-VLAN）和 MUX VLAN 能设为同一个 VLAN ID 吗？", opts:["可以","不可以","取决于设备型号","取决于VLAN数量"], ans:[1],
+   explain:"🚫 VLAN 聚合和 MUX VLAN 就像油和水，不能混在一起！它们使用不同的 VLAN ID，各司其职～" },
+  {topic:"交换技术", type:"single", q:"交换机 MAC 地址表中，动态表项老化后会发生什么？", opts:["转为静态表项","转为黑洞表项","被删除","永久保留"], ans:[2],
+   explain:"⏰ 动态 MAC 地址过期就删除了，下次再来重新学。但黑洞 MAC 和静态 MAC 不会自动老化——它们是「钉子户」～" },
+  {topic:"交换技术", type:"tf", q:"交换机对广播报文和未知单播报文可以进行流量抑制。", ans:true},
+];
+
+// ==================== APP STATE ====================
+let mode = 'all'; // all | single | challenge
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answers = []; // {question, userAns, correct, topic}
+let timerInterval = null;
+let secondsLeft = 0;
+let multiSelectTemp = new Set();
+
+// ==================== INIT ====================
+function init() {
+  document.getElementById('topic-grid').innerHTML = Object.entries(QUIZ_DATA).map(([k,v]) => `
+    <div class="topic-card" onclick="startTopic('${k}')">
+      <span class="card-emoji">${v.emoji}</span>
+      <div class="card-title">${k}</div>
+      <div class="card-desc">${v.desc}</div>
+      <div class="card-badge">${countByTopic(k)}题</div>
+    </div>
+  `).join('');
+}
+function countByTopic(t) { return ALL_QUESTIONS.filter(q=>q.topic===t).length; }
+
+// ==================== MODE SELECTION ====================
+function selectMode(m, el) {
+  mode = m;
+  document.querySelectorAll('.mode-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('topic-selection').style.display = m==='single' ? 'block' : 'none';
+  document.getElementById('all-start-wrap').style.display = m==='single' ? 'none' : 'block';
+  if (m==='challenge') {
+    document.getElementById('all-start-wrap').innerHTML = `
+      <button class="btn btn-primary" onclick="startChallenge()" style="font-size:1.1rem; padding:16px 48px;">
+        ⚡ 开始限时挑战（10题 · 5分钟）
+      </button>
+      <p style="margin-top:12px; color:var(--text-light); font-size:0.85rem;">心跳加速！看看你能拿几颗星星～</p>
+    `;
+  } else {
+    document.getElementById('all-start-wrap').innerHTML = `
+      <button class="btn btn-primary" onclick="startAllMix()" style="font-size:1.1rem; padding:16px 48px;">
+        🎀 开始今天的治愈学习之旅
+      </button>
+      <p style="margin-top:12px; color:var(--text-light); font-size:0.85rem;">涵盖 OSPF · BGP · ISIS · MPLS · VRRP · BFD · WLAN · 路由控制 · 交换技术</p>
+    `;
+  }
+}
+
+// ==================== START QUIZZES ====================
+function startAllMix() {
+  currentQuestions = shuffleArray([...ALL_QUESTIONS]).slice(0, 15);
+  startQuiz();
+}
+function startTopic(t) {
+  currentQuestions = shuffleArray(ALL_QUESTIONS.filter(q=>q.topic===t));
+  startQuiz();
+}
+function startChallenge() {
+  currentQuestions = shuffleArray([...ALL_QUESTIONS]).slice(0, 10);
+  secondsLeft = 300; // 5 min
+  startQuiz();
+}
+
+function startQuiz() {
+  currentIndex = 0; score = 0; answers = [];
+  multiSelectTemp = new Set();
+  if (timerInterval) clearInterval(timerInterval);
+  showScreen('quiz');
+  renderQuestion();
+}
+
+// ==================== RENDER QUESTION ====================
+function renderQuestion() {
+  if (currentIndex >= currentQuestions.length) { showScore(); return; }
+  const q = currentQuestions[currentIndex];
+  const total = currentQuestions.length;
+  document.getElementById('progress-bar').style.width = (currentIndex/total*100)+'%';
+  document.getElementById('progress-num').textContent = `${currentIndex+1}/${total}`;
+  document.getElementById('progress-label').textContent =
+    `正在探索：${QUIZ_DATA[q.topic].emoji} ${q.topic}`;
+  const star = document.getElementById('progress-star');
+  star.textContent = ['🌟','💫','✨','⭐','💖'][currentIndex%5];
+  document.getElementById('quiz-mascot').textContent = QUIZ_DATA[q.topic].emoji;
+  document.getElementById('feedback-card').classList.remove('show');
+
+  let typeTag = '';
+  if (q.type==='single') typeTag = '<span class="q-type-tag q-type-single">🔹 单选题</span>';
+  else if (q.type==='multi') typeTag = '<span class="q-type-tag q-type-multi">🔶 多选题</span>';
+  else typeTag = '<span class="q-type-tag q-type-tf">✅ 判断题</span>';
+
+  multiSelectTemp = new Set();
+
+  let optsHTML = '';
+  if (q.type === 'tf') {
+    optsHTML = `
+      <div class="option" onclick="selectTF(true)" id="opt-true">
+        <span class="option-letter">✓</span> 正确
+      </div>
+      <div class="option" onclick="selectTF(false)" id="opt-false">
+        <span class="option-letter">✗</span> 错误
+      </div>`;
+  } else {
+    optsHTML = q.opts.map((o,i) => `
+      <div class="option" onclick="${q.type==='multi'?'toggleMulti('+i+')':'selectSingle('+i+')'}" id="opt-${i}">
+        <span class="option-letter">${String.fromCharCode(65+i)}</span>
+        ${o}
+        <span class="option-check">✅</span>
+        <span class="option-wrong-icon" style="display:none;">❌</span>
+      </div>
+    `).join('');
+  }
+
+  let actionBtn = '';
+  if (q.type === 'multi') {
+    actionBtn = `<button class="btn btn-primary" onclick="submitMulti()">✨ 提交答案</button>`;
+  } else if (q.type === 'single') {
+    actionBtn = `<span style="color:var(--text-light); font-size:0.85rem;">点击选项自动提交哦～</span>`;
+  }
+
+  const timerHTML = mode==='challenge' ?
+    `<div style="text-align:right; margin-bottom:12px; font-weight:700; color:${secondsLeft<60?'#F08090':'#C895B0'}; font-size:1.1rem;">
+      ⏱️ ${Math.floor(secondsLeft/60)}:${String(secondsLeft%60).padStart(2,'0')}
+    </div>` : '';
+
+  document.getElementById('quiz-card').innerHTML = `
+    ${timerHTML}
+    <div class="quiz-header">
+      <span class="quiz-topic-badge">${QUIZ_DATA[q.topic].emoji} ${q.topic}</span>
+      <span class="quiz-counter">第 ${currentIndex+1} 题 / 共 ${total} 题</span>
+    </div>
+    <div class="quiz-question">
+      ${typeTag}
+      <br>${q.q}
+    </div>
+    <div class="options-list">${optsHTML}</div>
+    <div class="btn-row">
+      ${actionBtn}
+      <button class="btn btn-secondary" onclick="skipQuestion()">🕊️ 跳过这题</button>
+    </div>
+  `;
+
+  if (mode==='challenge' && !timerInterval) startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    const el = document.querySelector('#quiz-card div');
+    if (el) {
+      el.innerHTML = `⏱️ ${Math.floor(secondsLeft/60)}:${String(secondsLeft%60).padStart(2,'0')} <span style="font-size:0.8rem;color:${secondsLeft<60?'#F08090':'#C895B0'}">${secondsLeft<60?'加油！':'慢慢来～'}</span>`;
+    }
+    if (secondsLeft <= 0) { showScore(); }
+  }, 1000);
+}
+
+// ==================== ANSWER HANDLERS ====================
+function selectSingle(i) {
+  if (document.querySelector('.option.selected')) return; // already answered
+  const q = currentQuestions[currentIndex];
+  document.getElementById('opt-'+i).classList.add('selected');
+  disableOptions();
+  const correct = q.ans.includes(i);
+  showResult(correct, i, q);
+}
+
+function selectTF(val) {
+  if (document.querySelector('.option.selected')) return;
+  const q = currentQuestions[currentIndex];
+  const id = val ? 'opt-true' : 'opt-false';
+  document.getElementById(id).classList.add('selected');
+  document.querySelectorAll('#opt-true, #opt-false').forEach(o=>o.classList.add('disabled'));
+  const correct = q.ans === val;
+  showResult(correct, val, q);
+}
+
+function toggleMulti(i) {
+  if (multiSelectTemp.has(i)) {
+    multiSelectTemp.delete(i);
+    document.getElementById('opt-'+i).classList.remove('selected');
+  } else {
+    multiSelectTemp.add(i);
+    document.getElementById('opt-'+i).classList.add('selected');
+  }
+}
+
+function submitMulti() {
+  if (multiSelectTemp.size === 0) { showToast('💬 至少选一个嘛～'); return; }
+  const q = currentQuestions[currentIndex];
+  const userAns = [...multiSelectTemp].sort();
+  const correctAns = [...q.ans].sort();
+  const correct = JSON.stringify(userAns) === JSON.stringify(correctAns);
+
+  // Show correct/wrong on all options
+  q.opts.forEach((_,i) => {
+    const opt = document.getElementById('opt-'+i);
+    opt.classList.add('disabled');
+    if (q.ans.includes(i)) opt.classList.add('correct');
+    if (userAns.includes(i) && !q.ans.includes(i)) opt.classList.add('wrong');
+  });
+  disableOptions();
+  showResult(correct, userAns, q);
+}
+
+function disableOptions() {
+  document.querySelectorAll('.option').forEach(o=>o.classList.add('disabled'));
+}
+
+function showResult(correct, userAns, q) {
+  if (correct) score++;
+  answers.push({ question: q, userAns, correct });
+
+  const fb = document.getElementById('feedback-card');
+  const msgs = correct ?
+    [
+      '太棒啦！你真是个小天才～ 🌟',
+      '耶！答对了！知识糖果+1 🍬',
+      '厉害厉害！就像呼吸一样自然呢～ 💫',
+      '完美！你已经掌握这个知识点啦 ✨',
+      '答对啦！离小海鸥更近了一步 🕊️',
+    ] :
+    [
+      '哎呀～没关系！错了也是学习的一部分嘛 🌸',
+      '别灰心～现在知道正确答案了吧？成长的养料哦 🌱',
+      '没关系没关系！小海鸥也经常犯错呢 🥺',
+      '哎呀差一点点～不过这样印象更深刻对吧？💪',
+    ];
+  const msg = msgs[Math.floor(Math.random() * msgs.length)];
+
+  fb.innerHTML = `
+    <div class="feedback-emoji">${correct ? '🎉' : '🌱'}</div>
+    <div class="feedback-text">
+      ${msg}<br>
+      ${q.explain ? `<span style="font-size:0.95rem; color:var(--text-light);">${q.explain}</span>` : ''}
+    </div>
+    <button class="btn btn-primary" onclick="nextQuestion()" style="margin-top:16px;">
+      ${currentIndex < currentQuestions.length-1 ? '👉 继续下一题' : '🏆 查看成绩单'}
+    </button>
+  `;
+  fb.classList.add('show');
+  createSparkles(correct);
+}
+
+function skipQuestion() {
+  const q = currentQuestions[currentIndex];
+  answers.push({ question: q, userAns: null, correct: false, skipped: true });
+  currentIndex++;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= currentQuestions.length || (mode==='challenge' && secondsLeft<=0)) {
+    showScore();
+  } else {
+    renderQuestion();
+    document.getElementById('feedback-card').classList.remove('show');
+  }
+}
+
+// ==================== SCORE SCREEN ====================
+function showScore() {
+  if (timerInterval) clearInterval(timerInterval);
+  const total = currentQuestions.length;
+  const pct = total > 0 ? Math.round(score/total*100) : 0;
+
+  let bigEmoji, title, msg;
+  if (pct >= 90) { bigEmoji='🏆'; title='太优秀了！'; msg='你已经完全征服了这些小测验～小海鸥都为你骄傲地转圈圈！🕊️💫\n继续保持，HCIP 证书在向你招手～'; }
+  else if (pct >= 70) { bigEmoji='🌟'; title='非常棒！'; msg='你已经掌握了大部分知识，再加把劲就能满星通关啦！\n小海鸥给你端来一杯热可可鼓励你 ☕💕'; }
+  else if (pct >= 50) { bigEmoji='🌷'; title='继续加油！'; msg='已经过半啦～每一次错误都是未来正确的铺垫。\n小海鸥相信你下次一定能做得更好！'; }
+  else { bigEmoji='🫶'; title='慢慢来～'; msg='学习就像种花，不能着急呀～\n每一次尝试都在让知识生根发芽，小海鸥会一直陪着你 🌱✨'; }
+
+  // Calculate per-topic stats
+  const topicStats = {};
+  answers.forEach(a => {
+    const t = a.question.topic;
+    if (!topicStats[t]) topicStats[t] = { total:0, correct:0 };
+    topicStats[t].total++;
+    if (a.correct) topicStats[t].correct++;
+  });
+
+  let reviewHTML = '';
+  answers.forEach((a,i) => {
+    const icon = a.skipped ? '⏭️' : (a.correct ? '✅' : '❌');
+    const correctAnsStr = a.question.type==='tf' ? (a.question.ans?'正确':'错误') :
+      a.question.ans.map(ai=>String.fromCharCode(65+ai)).join(',');
+    reviewHTML += `
+      <div class="review-item">
+        <span class="ri-icon">${icon}</span>
+        <div>
+          <strong>${QUIZ_DATA[a.question.topic].emoji} ${a.question.topic}</strong>
+          — ${a.question.q.substring(0,40)}...
+          ${!a.correct && !a.skipped ? `<br><span style="color:#C88090;">正确答案：${correctAnsStr}</span>` : ''}
+          ${a.skipped ? `<br><span style="color:var(--text-light);">已跳过</span>` : ''}
+        </div>
+      </div>`;
+  });
+
+  document.getElementById('screen-score').innerHTML = `
+    <div class="score-screen">
+      <span class="big-emoji" style="font-size:5rem; display:block;">${bigEmoji}</span>
+      <h2 style="font-size:1.6rem; margin:16px 0; color:var(--text);">${title}</h2>
+      <div class="score-circle">
+        <span class="score-number">${score}</span>
+        <span class="score-label">/ ${total} 题</span>
+      </div>
+      <div style="font-size:1.1rem; color:#C895B0; font-weight:600; margin-bottom:8px;">
+        ${'⭐'.repeat(Math.round(pct/20)) || '🌱'}
+      </div>
+      <div class="encourage-text">${msg.replace(/\n/g,'<br>')}</div>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;">
+        <button class="btn btn-primary" onclick="retryQuiz()">🔄 再来一次</button>
+        <button class="btn btn-secondary" onclick="goHome()">🏠 回到乐园</button>
+      </div>
+      <details style="margin-top:10px;">
+        <summary style="cursor:pointer; color:var(--text-light); font-weight:600; font-size:0.95rem;">
+          📋 查看答题回顾
+        </summary>
+        <div class="review-list">${reviewHTML}</div>
+      </details>
+    </div>
+  `;
+  showScreen('score');
+  createSparkles(true, 10);
+}
+
+function retryQuiz() {
+  if (mode==='challenge') startChallenge();
+  else if (mode==='single') startTopic(currentQuestions[0]?.topic || 'OSPF');
+  else startAllMix();
+}
+
+// ==================== NAVIGATION ====================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome() {
+  if (timerInterval) clearInterval(timerInterval);
+  showScreen('home');
+}
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2500);
+}
+
+// ==================== UTILS ====================
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i=a.length-1; i>0; i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function createSparkles(many=false, count=5) {
+  const n = many ? count : 3;
+  for (let i=0; i<n; i++) {
+    setTimeout(() => {
+      const s = document.createElement('span');
+      s.className = 'sparkle';
+      s.textContent = ['✨','💖','🌟','💫','🎀','🫧','💕','🌸'][Math.floor(Math.random()*8)];
+      s.style.left = (20 + Math.random()*60) + '%';
+      s.style.top = (30 + Math.random()*50) + '%';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(), 1100);
+    }, i*120);
+  }
+}
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.option') || e.target.closest('button') || e.target.closest('.topic-card')) return;
+  // idle clicks create tiny sparkles
+  if (Math.random() < 0.1) {
+    const s = document.createElement('span');
+    s.className = 'sparkle';
+    s.textContent = '🫧';
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    s.style.position = 'fixed';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 1100);
+  }
+});
+
+// ==================== START ====================
+init();
+</script>
+</body>
+</html>
